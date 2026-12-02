@@ -30,7 +30,7 @@ export const specstreamReadPages = createTool({
     maxChars: z.number().int().min(500).max(100_000).default(20_000).describe("Cut each page's text at this many characters"),
   }),
   outputSchema: z.object({
-    pages: z.array(z.object({ url: z.string(), status: z.string(), title: z.string().optional(), published: z.string().nullish(), text: z.string() })),
+    pages: z.array(z.object({ url: z.string(), status: z.string(), title: z.string().nullish(), published: z.string().nullish(), text: z.string() })),
   }),
   execute: async ({ urls, maxChars }, { abortSignal }) => ({ pages: await extract(urls, maxChars, abortSignal) }),
 });

@@ -39,27 +39,33 @@ async function call<T>(path: string, init: { params?: Record<string, string | nu
 }
 
 export interface Source { title: string; url: string; published?: string | null; snippet?: string }
-export interface Page { url: string; status: string; title?: string; published?: string | null; text: string }
+type Raw<T> = { [K in keyof T]?: T[K] | null };
+export interface Page { url: string; status: string; title?: string | null; published?: string | null; text: string }
 export interface ReadyList { page: string; title: string; rows: number; price_usd: number }
 export interface Dialect { id: string; name: string; kind: string; replaces: string | null }
 
 export async function webSearch(q: string, num = 10, signal?: AbortSignal): Promise<Source[]> {
-  const reply = await call<{ data: { sources?: Source[] } }>("/v1/web-search", {
+  const reply = await call<{ data: { sources?: Raw<Source>[] | null } }>("/v1/web-search", {
     params: { q, num, speed: "fast", compact: "true" }, keyed: true, signal,
   });
-  return (reply.data.sources ?? []).map(({ title, url, published, snippet }) => ({ title, url, published, snippet }));
+  return (reply.data.sources ?? []).map((s) => ({
+    title: s.title ?? "", url: s.url ?? "", published: s.published ?? null, snippet: s.snippet ?? "",
+  }));
 }
 
 export async function extract(urls: string[], maxChars = 20_000, signal?: AbortSignal): Promise<Page[]> {
-  const reply = await call<{ data: { results?: Page[] } }>("/v1/extract", {
+  const reply = await call<{ data: { results?: Raw<Page>[] | null } }>("/v1/extract", {
     body: { urls: urls.slice(0, 20), format: "markdown" }, keyed: true, signal,
   });
-  return (reply.data.results ?? []).map((p) => ({ ...p, text: (p.text ?? "").slice(0, maxChars) }));
+  return (reply.data.results ?? []).map((p) => ({
+    url: p.url ?? "", status: p.status ?? "", title: p.title ?? null, published: p.published ?? null,
+    text: (p.text ?? "").slice(0, maxChars),
+  }));
 }
 
 export async function findLists(q: string, limit = 10, signal?: AbortSignal): Promise<ReadyList[]> {
-  const reply = await call<{ lists?: ReadyList[] }>("/v1/data/lists/search", { params: { q, limit }, signal });
-  return (reply.lists ?? []).map(({ page, title, rows, price_usd }) => ({ page, title, rows, price_usd }));
+  const reply = await call<{ lists?: Raw<ReadyList>[] | null }>("/v1/data/lists/search", { params: { q, limit }, signal });
+  return (reply.lists ?? []).map((l) => ({ page: l.page ?? "", title: l.title ?? "", rows: l.rows ?? 0, price_usd: l.price_usd ?? 0 }));
 }
 
 export async function sampleList(page: string, signal?: AbortSignal): Promise<Record<string, unknown>[]> {
