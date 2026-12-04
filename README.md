@@ -65,7 +65,7 @@ A wrong or missing key raises `SpecStreamError` with the status and the API's ow
 
 | | Price |
 |---|---|
-| Free credit on sign-up | $2, which is 2,000 fast searches, no card |
+| Free credit when you sign up | $2, which is 2,000 fast searches, no card |
 | Fast search | $1 per 1,000 |
 | Extract API, page text as Markdown | $0.80 per 1,000 pages |
 | Ready list rows by API | 5¢ a row the first time, free after |
@@ -78,6 +78,15 @@ A wrong or missing key raises `SpecStreamError` with the status and the API's ow
 * Extract API: [specstream.ai/extract-api](https://specstream.ai/extract-api)
 * Every ready data list: [specstream.ai/data/lists](https://specstream.ai/data/lists)
 * Prices: [specstream.ai/pricing](https://specstream.ai/pricing)
+
+## Compare and switch
+
+* Side by side: [SerpApi alternative](https://specstream.ai/alternatives/serpapi), [Exa alternative](https://specstream.ai/alternatives/exa), [Tavily alternative](https://specstream.ai/alternatives/tavily), [Firecrawl alternative](https://specstream.ai/alternatives/firecrawl)
+* Every request ready to run in Postman: [SpecStream API collection](https://www.postman.com/specstream-9463290/specstream/collection/b1o0cmn/specstream-api)
+* EU compliance data on the same key: [DORA Register of Information template](https://specstream.ai/dora-register-of-information-template), [NIS2 vendor monitoring](https://specstream.ai/nis2-vendor-monitoring), [EU AI Act vendor inventory](https://specstream.ai/eu-ai-act-vendor-inventory) and [due diligence answers](https://specstream.ai/compliance-ddq)
+* Ready datasets searched in plain words: [dataset finder](https://specstream.ai/tools/dataset-finder), and open samples with DOIs: [SpecStream tools](https://zenodo.org/records/23904369) and [Open Web Authority 100K](https://zenodo.org/records/24798026)
+* Current offers: [specstream.ai/deals](https://specstream.ai/deals)
+* Monthly plans: Starter $49, Growth $199 and Scale $499, each fee paid back as API credit; Enterprise from $2,500 a month. Every new account starts with $2 of credit, no card: [specstream.ai/pricing](https://specstream.ai/pricing)
 
 ## License
 
